@@ -57,9 +57,21 @@ Prefer CALLSITE-START and CALLSITE-URI when provided."
   :mode ("CMakeLists\\.txt\\'" "\\.cmake\\'")
   :hook (cmake-mode . lsp-deferred)
   :init
-  (when (and (eq system-type 'windows-nt) (getenv "MSYSTEM"))
-    (setq lsp-cmake-server-command
-          `(,(concat (getenv "USERPROFILE") "/.cargo/bin/neocmakelsp.exe") "stdio"))))
+  (let* ((msys2-p (and (eq system-type 'windows-nt) (getenv "MSYSTEM")))
+         (linux-p (eq system-type 'gnu/linux))
+         (cargo-bin (if msys2-p
+                        (expand-file-name ".cargo/bin"
+                                          (or (getenv "USERPROFILE")
+                                              (getenv "HOME")
+                                              "~"))
+                      (expand-file-name "~/.cargo/bin")))
+         (program (if msys2-p "neocmakelsp.exe" "neocmakelsp"))
+         (cargo-exe (expand-file-name program cargo-bin))
+         (server (and (or msys2-p linux-p)
+                      (or (executable-find program)
+                          (when (file-executable-p cargo-exe) cargo-exe)))))
+    (when server
+      (setq lsp-cmake-server-command (list server "stdio")))))
 
 (use-package cmake-font-lock
   :after cmake-mode
