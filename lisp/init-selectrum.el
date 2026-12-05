@@ -1,3 +1,6 @@
+;;; init-selectrum.el --- Selectrum completion setup
+
+;; Prescient orders candidates by recency and persists the scores.
 (use-package selectrum
   :hook (after-init . selectrum-mode)
   :config

@@ -1,50 +1,73 @@
-(setq frame-title-format '("" "[%b]")
-      inhibit-startup-screen t
-      line-number-mode t
-      column-number-mode t
-      size-indication-mode t)
-(set-face-attribute 'region nil :background "#dcdcdc")
-(fset 'yes-or-no-p 'y-or-n-p)
+;;; init-basic.el --- Basic Emacs settings
 
+;; `inhibit-startup-screen' and the region face are set in early-init.el.
+;; Frame title: buffer name in brackets, followed by the visited file's
+;; absolute path (empty for non-file buffers).
+(setq frame-title-format '("" "[%b] %f")
+      line-number-mode t                ; Mode line: current line number.
+      column-number-mode t              ; Mode line: current column number.
+      size-indication-mode t)           ; Mode line: buffer size.
+
+;; Append the parent directory in <...> to buffers that share a name.
+(setq uniquify-buffer-name-style 'post-forward-angle-brackets)
+
+;; Show line numbers in the left fringe of every buffer.  Unlike
+;; `line-number-mode' above, this numbers all lines, not just the current one.
 (global-display-line-numbers-mode t)
 
+;; Draw a vertical guide at column `fill-column' in every buffer.
 (global-display-fill-column-indicator-mode t)
 (setq-default fill-column 100)
 
-; show path if names are same
-(setq uniquify-buffer-name-style 'post-forward-angle-brackets)
-
+;; Persist minibuffer history across sessions (searches, commands, etc.).
 (savehist-mode 1)
 (setq history-length 1000)
 (setq history-delete-duplicates t)
 (setq savehist-autosave-interval 60)
 
+;; Small always-useful packages.  All are deferred by `use-package-always-defer'.
+;; wgrep: edit grep/occur result buffers directly and write changes back.
 (use-package wgrep)
+;; diminish: hide minor-mode lighters from the mode line to reduce clutter.
 (use-package diminish)
+;; bind-key: provides `bind-key' / `unbind-key' used by use-package's :bind.
 (use-package bind-key)
+;; hydra: bind a prefix key to a reusable, sticky command group.
 (use-package hydra)
+;; which-key: pop up a list of possible completions after a prefix key.
 (use-package which-key
-  :diminish
+  :diminish                      ; Hide "WhichKey" from the mode line.
   :hook (after-init . which-key-mode))
 
+;; Dark color theme.  Loading is disabled; uncomment the :config block to use.
 (use-package gruber-darker-theme)
-  ;; :config
-  ;; (load-theme 'gruber-darker t))
 
+;; nyan-mode: draw a Nyan Cat progress bar in the mode line.
 (use-package nyan-mode
-  :config (setq nyan-bar-length 16)
+  :config (setq nyan-bar-length 16)  ; Bar width in characters.
   :hook (after-init . nyan-mode))
 
-;; Environment
+;; On Windows, `shell-command' runs commands through cmdproxy.exe -> cmd.exe,
+;; whose default codepage is GBK on Chinese Windows.  Encode outgoing commands
+;; as GBK so cmd.exe reads Chinese arguments correctly, while decoding output
+;; as UTF-8 for modern tools (git, rg, etc.).  Elsewhere, use UTF-8 for the
+;; X selection/clipboard.
 (if sys/win32p
     (add-to-list 'process-coding-system-alist
                  '("cmdproxy" utf-8 . gbk))
   (set-selection-coding-system 'utf-8))
 
+;; A GUI Emacs (launched from Dock/desktop) or a daemon started by systemd or
+;; launchd inherits only a minimal environment, missing PATH entries that were
+;; set in shell startup files.  Start a login (-l) and interactive (-i) shell
+;; to load those files, then copy PATH/MANPATH/exec-path back into Emacs.
+;; Only needed on Mac/Linux GUI or in daemon mode; a terminal-launched Emacs
+;; already has the right environment.
 (when (or sys/mac-x-p sys/linux-x-p (daemonp))
   (use-package exec-path-from-shell
     :custom (exec-path-from-shell-arguments '("-l" "-i"))
     :init (exec-path-from-shell-initialize)))
 
+;; Advertise SVG support even if this build omitted it from `image-types'.
 (setq image-types (cons 'svg image-types))
 (provide 'init-basic)

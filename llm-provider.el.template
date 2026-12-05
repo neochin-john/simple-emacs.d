@@ -1,0 +1,68 @@
+;;; llm-provider.el --- LLM provider keys and models -*- lexical-binding: t; -*-
+
+;; Keys were migrated from the old secrets.el.  Fill in the remaining
+;; REPLACE_ME entry before using that provider.  The first provider and its
+;; first model become the default gptel backend and model.
+
+(defconst my/llm/providers
+  '((cherryin
+     :name "CherryIN"
+     :host "open.cherryin.net"
+     :protocol "https"
+     :endpoint "/v1/chat/completions"
+     :key "YOUR KEY"
+     ;; https://open.cherryin.net/pricing
+     :models ("agent/deepseek-v3.2(free)"
+              "agent/qwen3-coder-30b-a3b-instruct(free)"
+              "tencent/hunyuan-mt-7b(free)"))
+    (deepseek
+     :name "DeepSeek"
+     :factory gptel-make-deepseek
+     :key "YOUR KEY"
+     ;; https://api-docs.deepseek.com/zh-cn/
+     :models ("deepseek-flash" "deepseek-v4-pro"))
+    (moonshot
+     :name "Moonshot"
+     :host "api.moonshot.cn"
+     :protocol "https"
+     :endpoint "/v1/chat/completions"
+     :key "YOUR KEY"
+     ;; https://platform.kimi.com/docs/pricing/chat
+     :models ("kimi-k3.1-pro" "kimi-k3.1-pro-highspeed"))
+    (zhipu
+     :name "Zhipu"
+     :host "open.bigmodel.cn"
+     :protocol "https"
+     :endpoint "/api/paas/v4/chat/completions"
+     :key "YOUR KEY"
+     ;; https://bigmodel.cn/pricing
+     :models ("glm-5.3-flash" "glm-5.4"))
+    (qwen
+     :name "Qwen"
+     :host "dashscope.aliyuncs.com"
+     :protocol "https"
+     :endpoint "/compatible-mode/v1/chat/completions"
+     :key "YOUR KEY"
+     ;; https://platform.qianwenai.com/pricing/api
+     :models ("qwen4-35b-a3b" "qwen3.8-flash" "qwen4-max"))
+    (minimax
+     :name "Minimax"
+     ;; https://platform.minimax.cn/docs/pricing/overview
+     :host "api.minimaxi.com"
+     :protocol "https"
+     :endpoint "/v1/chat/completions"
+     :key "YOUR KEY"
+     :models ("MiniMax-M3.1-Flash" "MiniMax-M4"))
+    (mimo
+     :name "Mimo"
+     :host "api.xiaomimimo.com"
+     :protocol "https"
+     :endpoint "/v1/chat/completions"
+     :key "YOUR KEY"
+     ;; https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go
+     :models ("mimo-v2.6-flash" "mimo-v2.6-pro")))
+  "Provider configs consumed by `init-ai.el'.
+The first provider and its first model define the gptel defaults.")
+
+(provide 'llm-provider)
+;;; llm-provider.el ends here

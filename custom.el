@@ -30,6 +30,6 @@
  ;; If there is more than one, they won't work right.
  '(lsp-ui-sideline-code-action ((t (:inherit warning))))
  '(whitespace-empty ((t (:extend t :background "gray11" :foreground "#ffdd33"))))
- '(whitespace-indentation ((t (:extend t :background "#00000000" :foreground "#404040"))))
- '(whitespace-space ((t (:extend t :background "#00000000" :foreground "#404040"))))
- '(whitespace-tab ((t (:extend t :background "#00000000" :foreground "#404040")))))
+ '(whitespace-indentation ((t (:extend t :foreground "#404040"))))
+ '(whitespace-space ((t (:extend t :foreground "#404040"))))
+ '(whitespace-tab ((t (:extend t :foreground "#404040")))))

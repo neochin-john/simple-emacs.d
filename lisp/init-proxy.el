@@ -17,6 +17,7 @@
 (defun my/proxy/enable ()
   "Enable global proxy for url.el and subprocesses."
   (interactive)
+  ;; url.el uses `url-proxy-services'; child processes use env vars.
   (setq url-proxy-services
         `(("no_proxy" . ,my/proxy/no-proxy)
           ("http" . ,my/proxy/address)

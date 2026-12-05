@@ -1,3 +1,6 @@
+;;; init-c.el --- C/C++ editing helpers
+
+;; TAB moves by tab stops instead of reindenting the whole region.
 (defun my/cc/tab-right ()
   (interactive)
   (if (use-region-p)
@@ -35,6 +38,7 @@
                   (buffer-substring-no-properties start end)))
         (delete-region start end)))))
 
+;; Stroustrup style with no LSP formatting taking over TAB.
 (use-package cc-mode
   :hook (c-mode-common . (lambda ()
                            (c-set-style "stroustrup")

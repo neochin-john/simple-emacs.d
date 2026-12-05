@@ -1,3 +1,6 @@
+;;; init-tex.el --- LaTeX support
+
+;; XeLaTeX with synctex is the default compile command.
 (use-package auctex
   :hook ((LaTex-mode . TeX-fold-mode)
 	 (LaTeX-mode . LaTeX-math-mode)
@@ -8,10 +11,13 @@
 				      '("XeLaTeX" "%`xelatex --synctex=1%(mode)%' %t" TeX-run-TeX nil t))
 			 (setq TeX-command-default "XeLaTeX")))))
 
+;; latexmk integration for AUCTeX.
 (use-package auctex-latexmk)
 
+;; Company backends for AUCTeX macros and environments.
 (use-package company-auctex)
 
+;; Keep visual embellishments minimal: no block alignment or inline images.
 (use-package magic-latex-buffer
   :hook (TeX-update-style . magic-latex-buffer)
   :init
@@ -21,6 +27,7 @@
 	magic-latex-enable-block-align nil
 	magic-latex-enable-inline-image nil))
 
+;; Company backends for RefTeX labels and citations.
 (use-package company-reftex)
 
 (provide 'init-tex)

@@ -1,12 +1,8 @@
+;; Allow `require' to find the config modules under lisp/.
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 
-;; read secrets.el to get api keys, etc.
-(let ((secret-file
-       (expand-file-name "secrets.el"
-                         user-emacs-directory)))
-  (when (file-exists-p secret-file)
-    (load secret-file)))
-
+;; Load order matters: constants, proxy and package setup come first.
+;; Core setup and editing tools.
 (require 'init-const)
 (require 'init-proxy)
 (require 'init-package)
@@ -22,6 +18,8 @@
 (require 'init-magit)
 (require 'init-flycheck)
 
+;; Language support and major modes.
+(require 'init-org)
 (require 'init-markdown)
 (require 'init-tex)
 (require 'init-lsp)
@@ -31,9 +29,15 @@
 (require 'init-go)
 (require 'init-rust)
 
+;; Debug support.
+(require 'init-dap)
+
+;; AI helpers.
 (require 'init-ai)
 
+;; Load Custom settings last so they override module defaults.
 (load custom-file t)
+;; Ask for confirmation before killing Emacs.
 (setq confirm-kill-emacs #'y-or-n-p)
 
 (custom-set-faces
@@ -43,6 +47,6 @@
  ;; If there is more than one, they won't work right.
  '(lsp-ui-sideline-code-action ((t (:inherit warning))))
  '(whitespace-empty ((t (:extend t :background "gray11" :foreground "#ffdd33"))))
- '(whitespace-indentation ((t (:extend t :background "#00000000" :foreground "#404040"))))
- '(whitespace-space ((t (:extend t :background "#00000000" :foreground "#404040"))))
- '(whitespace-tab ((t (:extend t :background "#00000000" :foreground "#404040")))))
+ '(whitespace-indentation ((t (:extend t :foreground "#404040"))))
+ '(whitespace-space ((t (:extend t :foreground "#404040"))))
+ '(whitespace-tab ((t (:extend t :foreground "#404040")))))
