@@ -53,12 +53,19 @@ forge-database.sqlite*
 .DS_Store
 Thumbs.db
 
-# -- AI API Keys, etc. --
-secrets.el
+.extension/
+projectile-frecency.eld
+projects.eld
 
 # -- Claude Code --
 .claude/
 
+# -- CodeBuddy local project notes (not shared) --
+CODEBUDDY.local.md
+CODEBUDDY.md
+.codebuddy/
 
-projectile-frecency.eld
+# -- LLM provider keys and models --
+# !! DO NOT PUSH YOUR API KEYS ONLINE !!
+llm-provider.el
 

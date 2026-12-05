@@ -1,118 +1,55 @@
+;;; init-ai.el --- AI tooling configuration -*- lexical-binding: t; -*-
+
+;; Provider data is private and loaded only when gptel is first used.
+(defun my/llm-load-providers ()
+  "Load the local llm-provider.el file if it exists."
+  (let ((file (expand-file-name "llm-provider.el" user-emacs-directory)))
+    (when (file-exists-p file)
+      (load file nil t))))
+
+;; Build every backend from the same data shape; factory defaults to OpenAI.
+(defun my/llm-build-backend (entry)
+  "Build a gptel backend from provider ENTRY."
+  (let* ((provider (car entry))
+         (opts (cdr entry))
+         (name (plist-get opts :name))
+         (factory (or (plist-get opts :factory) #'gptel-make-openai))
+         (args (list name
+                     :stream t
+                     :key (lambda ()
+                            (plist-get (cdr (assq provider my/llm/providers))
+                                       :key))
+                     :models (plist-get opts :models))))
+    (dolist (keyword '(:host :protocol :endpoint))
+      (when (plist-member opts keyword)
+        (setq args (append args (list keyword (plist-get opts keyword))))))
+    (cons provider (apply factory args))))
+
+;; Provider data is loaded lazily with gptel from llm-provider.el.
 (use-package gptel
   :straight t
   :commands (gptel gptel-send)
-  :init
-  ;; from secrets.el
-  ;; (setq my/llm/deepseek-key "sk-xxxx")
   :config
-  ;; avoid curl escape on windows, use `--data-binary @xx.json`
+  (my/llm-load-providers)
+
+  ;; Avoid curl escape on Windows: use `--data-binary @xx.json'.
   (when sys/win32p
     (setq gptel-curl-file-size-threshold 0))
 
-  (setq my/llm/deepseek-backend
-        (gptel-make-deepseek "DeepSeek"
-                             :stream t
-                             :key (lambda ()
-                                    my/llm/deepseek-key)))
-  (setq my/llm/moonshot-backend
-        (gptel-make-openai "Moonshot"
-                           :stream t
-                           :host "api.moonshot.cn"
-                           :protocol "https"
-                           :endpoint "/v1/chat/completions"
-                           :key (lambda ()
-                                  my/llm/moonshot-key)
-                           ;; https://platform.kimi.com/docs/models
-                           :models '(kimi-k2.6 kimi-k2.5)))
-  (setq my/llm/zhipu-backend
-        (gptel-make-openai "Zhipu"
-                           :stream t
-                           :host "open.bigmodel.cn"
-                           :protocol "https"
-                           :endpoint "/api/paas/v4/chat/completions"
-                           :key (lambda ()
-                                  my/llm/zhipu-key)
-                           ;; https://bigmodel.cn/pricing
-                           :models '(glm-5.1
-                                     glm-4.7-flash
-                                     glm-4.7
-                                     glm-4.5-air)))
-  (setq my/llm/qwen-backend
-        (gptel-make-openai "Qwen"
-                           :stream t
-                           :host "dashscope.aliyuncs.com"
-                           :protocol "https"
-                           :endpoint "/compatible-mode/v1/chat/completions"
-                           :key (lambda ()
-                                  my/llm/qwen-key)
-                           ;; https://bailian.console.aliyun.com/cn-beijing?spm=5176.12818093_47.resourceCenter.1.53b616d0Q5NYxY&tab=doc#/doc/?type=model&url=3026903
-                           ;; https://bailian.console.aliyun.com/cn-beijing?spm=5176.12818093_47.resourceCenter.1.53b616d0Q5NYxY&tab=doc#/doc/?type=model&url=2987148
-                           :models '(qwen3.6-plus
-                                     qwen3.6-flash)))
-  (setq my/llm/minimax-backend
-        (gptel-make-openai "Minimax"
-                           :stream t
-                           :host "api.minimaxi.com"
-                           :protocol "https"
-                           :endpoint "/v1/chat/completions"
-                           :key (lambda ()
-                                  my/llm/minimax-key)
-                           ;; https://platform.minimaxi.com/docs/guides/models-intro
-                           :models '(MiniMax-M2.7
-                                     MiniMax-M2.7-highspeed
-                                     MiniMax-M2.5
-                                     MiniMax-M2.5-highspeed)))
-  (setq my/llm/mimo-backend
-        (gptel-make-openai "Mimo"
-                           :stream t
-                           :host "api.xiaomimimo.com"
-                           :protocol "https"
-                           :endpoint "/v1/chat/completions"
-                           :key (lambda ()
-                                  my/llm/mimo-key)
-                           ;; https://platform.minimaxi.com/docs/guides/models-intro
-                           :models '(mimo-v2.6-flash
-                                     mimo-v2.6-pro)))
-  (setq my/llm/githubmodels-backend
-        (gptel-make-openai "GithubModels"
-                           :stream t
-                           ;; :host "models.inference.ai.azure.com"
-                           ;; :protocol "https"
-                           ;; :endpoint "/chat/completions"
-                           :host "models.github.ai"
-                           :protocol "https"
-                           :endpoint "/inference/chat/completions"
-                           :key (lambda ()
-                                  my/llm/githubmodels-key)
-                           ;; https://github.com/marketplace/models
-                           :models '(gpt-4o
-                                     gpt-4o-mini
-                                     Meta-Llama-3.1-405B-Instruct
-                                     Meta-Llama-3.1-8B-Instruct)))
-  (setq my/llm/cherryin-backend
-        (gptel-make-openai "CherryIN"
-                           :stream t
-                           :host "open.cherryin.net"
-                           :protocol "https"
-                           :endpoint "/v1/chat/completions"
-                           :key (lambda ()
-                                  my/llm/cherryin-key)
-                           ;; https://github.com/marketplace/models
-                           :models '("agent/deepseek-v3.2(free)"
-                                     "deepseek/deepseek-v4-flash(free)")))
-  (setq gptel-backends
-        (list my/llm/deepseek-backend
-              my/llm/moonshot-backend
-              my/llm/zhipu-backend
-              my/llm/qwen-backend
-              my/llm/minimax-backend
-              my/llm/mimo-backend
-              my/llm/githubmodels-backend
-              my/llm/cherryin-backend))
-  (setq gptel-backend
-        my/llm/cherryin-backend)
-  ;; current free model: glm-4.7-flash
-  (setq gptel-model "agent/deepseek-v3.2(free)"))
+  (when (bound-and-true-p my/llm/providers)
+    (setq my/llm/backends
+          (mapcar #'my/llm-build-backend my/llm/providers))
+    (setq gptel-backends
+          (mapcar #'cdr my/llm/backends))
+
+    ;; The first provider and its first model are the defaults.
+    (let* ((default (car my/llm/backends))
+           (provider (car default))
+           (backend (cdr default))
+           (model (car (plist-get (cdr (assq provider my/llm/providers))
+                                  :models))))
+      (setq gptel-backend backend)
+      (setq gptel-model (format "%s" model)))))
 
 (use-package wingman
   :straight (:type git :host github :repo "mjrusso/wingman")
@@ -145,3 +82,4 @@
                              (string-prefix-p ".localrc" fname))))))))
 
 (provide 'init-ai)
+;;; init-ai.el ends here

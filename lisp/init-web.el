@@ -1,3 +1,6 @@
+;;; init-web.el --- Web and script language modes
+
+;; CSS family: two-space indentation and no compile-on-save.
 (use-package css-mode
   :init (setq css-indent-offset 2))
 
@@ -13,6 +16,7 @@
 
 (use-package json-mode)
 
+;; JavaScript / TypeScript basics.
 (use-package js2-mode)
 
 (use-package js2-refactor
@@ -27,6 +31,7 @@
 (use-package coffee-mode
   :config (setq coffee-tab-width 2))
 
+;; Mixed markup uses two-space indentation for all three languages.
 (use-package web-mode
   :config
   (setq web-mode-markup-indent-offset 2)
@@ -38,6 +43,7 @@
 (use-package haml-mode)
 (use-package php-mode)
 
+;; REST client with company completion inside .http buffers.
 (use-package restclient
   :config
   (use-package restclient-test

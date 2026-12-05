@@ -1,7 +1,17 @@
+;;; init-company.el --- Company completion setup
+
+;; LSP and a few local sources cover all completion needs; see below.
 (use-package company
   :diminish
   :hook (after-init . global-company-mode)
   :init
+  ;; Trimmed-down backends: LSP goes through company-capf; only these few are needed otherwise.
+  ;; The defaults (bbdb/semantic/gtags/etags/clang/cmake/nxml/css/oddmuse) are unused,
+  ;; and keeping them makes startup require each one, wasting tens of milliseconds.
+  (setq company-backends
+        '(company-capf company-files company-keywords
+          company-dabbrev-code company-dabbrev))
+  ;; UI add-ons: icons, quick help, and history-based sorting.
   (use-package company-box
     :diminish
     :hook (company-mode . company-box-mode))

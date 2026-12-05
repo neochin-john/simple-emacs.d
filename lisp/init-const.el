@@ -1,3 +1,8 @@
+;;; init-const.el --- Platform detection constants
+
+;; Every constant below is a plain boolean so callers can test them
+;; directly without extra truthiness checks.
+
 (defconst sys/win32p
   (eq system-type 'windows-nt)
   "Are we running on a WinTel system?")
@@ -34,25 +39,14 @@
   (eq system-type 'cygwin)
   "Are we running on a Cygwin system?")
 
+;; MSYSTEM is set by MSYS2 shells; native Windows Emacs needs this check.
+(defconst sys/msys2p
+  (and sys/win32p (getenv "MSYSTEM") t)
+  "Are we running on a native Windows Emacs from MSYS2 (UCRT64/MINGW64/etc.)?")
+
 (defconst sys/rootp
   (string-equal "root" (getenv "USER"))
   "Are you using ROOT user?")
-
-(defconst emacs/>=27p
-  (>= emacs-major-version 27)
-  "Emacs is 27 or above.")
-
-(defconst emacs/>=28p
-  (>= emacs-major-version 28)
-  "Emacs is 28 or above.")
-
-(defconst emacs/>=29p
-  (>= emacs-major-version 29)
-  "Emacs is 29 or above.")
-
-(defconst emacs/>=30p
-  (>= emacs-major-version 30)
-  "Emacs is 30 or above.")
 
 (provide 'init-const)
 
