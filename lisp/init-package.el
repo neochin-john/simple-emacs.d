@@ -9,6 +9,10 @@
 ;; call below, which is when the startup scan would otherwise be triggered.
 (setq straight-check-for-modifications '(check-on-save))
 
+;; Emacs 31.1 ships bind-key.  Register the built-in copy before use-package
+;; is installed, otherwise straight pulls bind-key as its ELPA dependency.
+(straight-use-package '(bind-key :type built-in))
+
 (straight-use-package 'use-package)
 (require 'use-package)
 

@@ -53,7 +53,7 @@ bash msys2-install.sh
 1. 执行 `pacman -Syu` 更新系统；如果提示需要重启终端，关闭当前 UCRT64 窗口，
    重新打开 UCRT64 终端后再运行一次脚本。
 2. 安装当前环境显式安装过的 MSYS2 包（见下表）。
-3. 用 npm 安装 Org Babel / LSP 需要的全局工具：
+3. 用 npm 安装 Org Babel / 语言服务器需要的全局工具：
    `@mermaid-js/mermaid-cli` 和 `vscode-langservers-extracted`。
 
 安装的 MSYS2 包分组（表中部分名称省略了 `mingw-w64-ucrt-x86_64-` 前缀，脚本中为完整包名）：

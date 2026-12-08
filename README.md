@@ -101,7 +101,7 @@ Load order is defined in `init.el`:
 (require 'init-org)
 (require 'init-markdown)
 (require 'init-tex)
-(require 'init-lsp)
+(require 'init-eglot)
 (require 'init-c)
 (require 'init-python)
 (require 'init-web)
@@ -109,7 +109,7 @@ Load order is defined in `init.el`:
 (require 'init-rust)
 
 ;; Debug support.
-(require 'init-dap)
+(require 'init-dbg)
 
 ;; AI helpers.
 (require 'init-ai)
@@ -121,9 +121,9 @@ Load order is defined in `init.el`:
   treemacs, ace-window.
 - **Editing**: multiple-cursors, move-text, goto-last-point, whitespace
   visualization, trailing-whitespace cleanup on save, duplicate-line helper.
-- **Language support**: LSP for every `prog-mode` buffer except Emacs Lisp
-  (lsp-ui, lsp-ivy, lsp-treemacs), CMake via neocmakelsp, and a preset flycheck
-  error-list window.
+- **Language support**: Eglot for every `prog-mode` buffer except Emacs Lisp,
+  using built-in ElDoc, Xref, Imenu and Company integration plus Flymake
+  diagnostics; CMake via neocmakelsp.
 - **Debugging**: dap-mode loaded on demand via F5, with templates for C/C++,
   Rust, Python, Go and Node.
 - **Org mode**: agenda and three capture templates (`t` todo, `n` note,
@@ -148,9 +148,10 @@ Load order is defined in `init.el`:
 | insert Org image width attr   | (inline lambda)          | C-c A       |
 | search in project (ag)        | counsel-ag               |             |
 | snippet code                  | ivy-yasnippet            | C-c C-y     |
-| jump to definition            | lsp-find-definition      | M-.         |
+| jump to definition            | xref-find-definitions    | M-.         |
 | jump back (after M-.)         | xref-pop-marker-stack    | M-,         |
-| find references               | lsp-find-references      | M-?         |
+| find references               | xref-find-references     | M-?         |
+| code actions at point         | eglot-code-actions       |             |
 | recent files                  | counsel-recentf          |             |
 | switch pyvenv (python)        | pyvenv-workon            |             |
 | toggle debugger               | my/dap-toggle            | F5          |

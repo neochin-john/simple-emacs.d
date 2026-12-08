@@ -17,8 +17,8 @@
                     diffview diminish flycheck go-mode goto-char-preview
                     goto-chg goto-last-point goto-line-preview
                     gruber-darker-theme haml-mode hl-todo iosevka-theme
-                    ivy-prescient ivy-yasnippet js2-refactor json-mode lsp-ivy
-                    lsp-ui magic-latex-buffer magit markdown-toc mocha
+                    ivy-prescient ivy-yasnippet js2-refactor json-mode
+                    magic-latex-buffer magit markdown-toc mocha
                     modern-cpp-font-lock nyan-mode php-mode prettier-js pyvenv
                     qml-mode rainbow-mode restclient scss-mode
                     treemacs-projectile typescript-mode web-mode wgrep
@@ -28,7 +28,6 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(lsp-ui-sideline-code-action ((t (:inherit warning))))
  '(whitespace-empty ((t (:extend t :background "gray11" :foreground "#ffdd33"))))
  '(whitespace-indentation ((t (:extend t :foreground "#404040"))))
  '(whitespace-space ((t (:extend t :foreground "#404040"))))

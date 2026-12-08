@@ -1,6 +1,9 @@
 ;;; init-org.el --- Org mode setup
 
 (use-package org
+  ;; Emacs 31.1 ships Org 9.8.7.  Tell straight to use that stable built-in
+  ;; copy instead of cloning Org 10 from the development `main' branch.
+  :straight (:type built-in)
   :init
   ;; Keep all Org files in one directory and build the agenda from it.
   (setq org-directory (expand-file-name "~/org"))

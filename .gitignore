@@ -40,6 +40,7 @@ var/
 .lsp-session*
 .lsp-eslint-*
 .dap-breakpoints
+dape-breakpoints
 irony/
 anaconda-mode/
 tree-sitter/

@@ -62,7 +62,7 @@ The script will:
    the script again.
 2. Install the MSYS2 packages that were explicitly installed on the current
    machine (see the table below).
-3. Install the global tools needed by Org Babel / LSP with npm:
+3. Install the global tools needed by Org Babel / language servers with npm:
    `@mermaid-js/mermaid-cli` and `vscode-langservers-extracted`.
 
 MSYS2 package groups (some names below omit the `mingw-w64-ucrt-x86_64-`

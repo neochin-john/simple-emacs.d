@@ -38,8 +38,9 @@
                   (buffer-substring-no-properties start end)))
         (delete-region start end)))))
 
-;; Stroustrup style with no LSP formatting taking over TAB.
+;; Stroustrup style; TAB stays bound to the helpers below.
 (use-package cc-mode
+  :straight (:type built-in)
   :hook (c-mode-common . (lambda ()
                            (c-set-style "stroustrup")
                            (c-set-offset 'inextern-lang 0)
@@ -52,11 +53,7 @@
                            ;; (setq tab-width 4)
                            ;; (local-set-key (kbd "TAB") #'self-insert-command)
                            (local-set-key (kbd "TAB") #'my/cc/tab-right)
-                           (local-set-key (kbd "<backtab>") #'my/cc/tab-left)
-
-                           ;; Disable LSP formatting in the current buffer
-                           (setq-local lsp-enable-indentation nil)
-                           (setq-local lsp-enable-on-type-formatting nil)))
+                           (local-set-key (kbd "<backtab>") #'my/cc/tab-left)))
   :init (setq-default c-basic-offset 4)
   :config
   (use-package modern-cpp-font-lock

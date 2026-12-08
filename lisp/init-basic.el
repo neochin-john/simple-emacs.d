@@ -19,6 +19,13 @@
 (global-display-fill-column-indicator-mode t)
 (setq-default fill-column 100)
 
+;; Scroll pixel by pixel with the mouse wheel.  Only meaningful on a
+;; graphical display.  This avoids the stutter seen when line-based scrolling
+;; repeatedly redraws an inline image taller than the window (e.g. a tall
+;; SVG/PNG under an Org `#+RESULTS:' block).
+(when (display-graphic-p)
+  (pixel-scroll-precision-mode 1))
+
 ;; Persist minibuffer history across sessions (searches, commands, etc.).
 (savehist-mode 1)
 (setq history-length 1000)
@@ -31,11 +38,13 @@
 ;; diminish: hide minor-mode lighters from the mode line to reduce clutter.
 (use-package diminish)
 ;; bind-key: provides `bind-key' / `unbind-key' used by use-package's :bind.
-(use-package bind-key)
+(use-package bind-key
+  :straight (:type built-in))
 ;; hydra: bind a prefix key to a reusable, sticky command group.
 (use-package hydra)
 ;; which-key: pop up a list of possible completions after a prefix key.
 (use-package which-key
+  :straight (:type built-in)
   :diminish                      ; Hide "WhichKey" from the mode line.
   :hook (after-init . which-key-mode))
 

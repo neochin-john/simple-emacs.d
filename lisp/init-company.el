@@ -1,11 +1,11 @@
 ;;; init-company.el --- Company completion setup
 
-;; LSP and a few local sources cover all completion needs; see below.
+;; Eglot and a few local sources cover all completion needs; see below.
 (use-package company
   :diminish
   :hook (after-init . global-company-mode)
   :init
-  ;; Trimmed-down backends: LSP goes through company-capf; only these few are needed otherwise.
+  ;; Trimmed-down backends: Eglot goes through company-capf; only these few are needed otherwise.
   ;; The defaults (bbdb/semantic/gtags/etags/clang/cmake/nxml/css/oddmuse) are unused,
   ;; and keeping them makes startup require each one, wasting tens of milliseconds.
   (setq company-backends

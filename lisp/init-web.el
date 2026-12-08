@@ -2,13 +2,15 @@
 
 ;; CSS family: two-space indentation and no compile-on-save.
 (use-package css-mode
+  :straight (:type built-in)
   :init (setq css-indent-offset 2))
 
 (use-package scss-mode
   :init
   (setq scss-compile-at-save nil))
 
-(use-package less-css-mode)
+(use-package less-css-mode
+  :straight (:type built-in))
 
 (use-package css-eldoc
   :commands trun-on-css-eldoc

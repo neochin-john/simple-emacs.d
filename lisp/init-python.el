@@ -2,6 +2,7 @@
 
 ;; Copy PYTHONPATH from the login shell when exec-path-from-shell is active.
 (use-package python
+  :straight (:type built-in)
   :config
   (with-eval-after-load 'exec-path-from-shell
     (exec-path-from-shell-copy-env "PYTHONPATH")))
