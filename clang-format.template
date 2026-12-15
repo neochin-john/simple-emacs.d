@@ -1,0 +1,63 @@
+# clang-format style template
+# my/cc/create-clang-format-file copies this file to .clang-format in a target directory.
+# clangd / clang-format search upwards from the source file for .clang-format.
+# Values in parentheses are the LLVM style defaults before the overrides below.
+
+---
+# Base style: start from LLVM and override the settings below.
+Language: Cpp                        # Target language (LLVM default: Cpp)
+BasedOnStyle: LLVM                   # Base style for unset options (default: LLVM)
+Standard: Latest                     # C++ standard used for parsing (LLVM default: Latest)
+
+# ---- Indentation and tabs ----
+IndentWidth: 4                        # Spaces per indentation level (LLVM default: 2)
+TabWidth: 4                           # Columns per tab stop (LLVM default: 8)
+UseTab: Never                         # Use spaces only, never tabs (LLVM default: Never)
+ContinuationIndentWidth: 4            # Indent for continued lines (LLVM default: 4)
+ConstructorInitializerIndentWidth: 4  # Indent for constructor initializer lists (LLVM default: 4)
+AccessModifierOffset: -2              # Offset of public/private/protected (LLVM default: -2)
+IndentAccessModifiers: false          # Do not indent access modifiers extra (LLVM default: false)
+IndentCaseLabels: true                # Indent case labels one level from switch (LLVM default: false)
+IndentCaseBlocks: false               # Do not indent case block contents extra (LLVM default: false)
+IndentPPDirectives: None              # Do not indent preprocessor directives (LLVM default: None)
+NamespaceIndentation: None            # Do not indent inside namespaces (LLVM default: None)
+FixNamespaceComments: true            # Fix/add namespace closing comments (LLVM default: true)
+
+# ---- Line width and wrapping ----
+ColumnLimit: 100                      # Wrap only past this column (LLVM default: 80)
+BreakBeforeBraces: Attach             # Opening brace stays on the preceding line (LLVM default: Attach)
+BreakTemplateDeclarations: MultiLine  # Break multiline template declarations (LLVM default: MultiLine)
+AllowShortBlocksOnASingleLine: Never  # Never put short blocks on one line (LLVM default: Never)
+AllowShortCaseLabelsOnASingleLine: false   # Never squeeze case label and statement (LLVM default: false)
+AllowShortEnumsOnASingleLine: true    # Allow short enums on one line (LLVM default: true)
+AllowShortIfStatementsOnASingleLine: Never  # Never put if statements on one line (LLVM default: Never)
+AllowShortLoopsOnASingleLine: false   # Never put loops on one line (LLVM default: false)
+AllowShortNamespacesOnASingleLine: false    # Never put namespaces on one line (LLVM default: false)
+AllowShortLambdasOnASingleLine: All   # Allow short lambdas on one line (LLVM default: All)
+MaxEmptyLinesToKeep: 1                # Keep at most one empty line (LLVM default: 1)
+PackParameters:                       # Function parameter packing (LLVM default: BinPack, BreakAfter 0)
+  BinPack: OnePerLine                 # One parameter per line (LLVM default: BinPack)
+
+# ---- Break penalties ----
+# Keep 'func(' on the assignment line; break after '=' only if it does not fit.
+PenaltyBreakAssignment: 30              # Cost of breaking after '=' (LLVM default: 2)
+PenaltyBreakBeforeFirstCallParameter: 1  # Cost of breaking after 'call(' (LLVM default: 19)
+
+# ---- Alignment and spaces ----
+PointerAlignment: Right               # Pointer symbol attaches to the variable name (LLVM default: Right)
+DerivePointerAlignment: false         # Do not infer alignment from the code (LLVM default: false)
+ReferenceAlignment: Pointer           # Align references like pointers (LLVM default: Pointer)
+SpaceBeforeParens: ControlStatements  # Space after control statements, not calls (LLVM default: ControlStatements)
+AlignOperands: Align                  # Align operands across wrapped lines (LLVM default: Align)
+AlignEscapedNewlines: Right           # Align backslash continuations to the right (LLVM default: Right)
+BreakBeforeBinaryOperators: All       # Move all binary operators to line start (LLVM default: None)
+BreakBeforeTernaryOperators: true     # Move ternary operators to line start (LLVM default: true)
+
+# ---- Comments, includes and end of file ----
+ReflowComments: Always                # Reflow overly long comments (LLVM default: Always)
+IncludeBlocks: Preserve               # Do not regroup #include blocks (LLVM default: Preserve)
+SortIncludes:                         # Include sorting options (LLVM default: Enabled true, IgnoreCase false)
+  Enabled: true                       # Sort within each include block (LLVM default: true)
+  IgnoreCase: false                   # Case-sensitive sorting (LLVM default: false)
+InsertNewlineAtEOF: false             # Do not force a newline at end of file (LLVM default: false)
+LineEnding: DeriveLF                  # Keep the file's existing line endings (LLVM default: DeriveLF)

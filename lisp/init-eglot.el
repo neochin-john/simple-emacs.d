@@ -7,18 +7,44 @@
     (require 'eglot)
     (eglot-ensure)))
 
+(defun my/eglot-disable-inlay-hints ()
+  "Turn off inlay hints by default in Eglot-managed buffers.
+Still allows `M-x eglot-inlay-hints-mode' to enable them per buffer."
+  (eglot-inlay-hints-mode -1))
+
+(defun my/eglot/toggle-auto-format ()
+  "Toggle on-type formatting, i.e. formatting on RET and trigger characters."
+  (interactive)
+  ;; use-package defers Eglot, so load it before touching its variables.
+  (require 'eglot)
+  (if (memq :documentOnTypeFormattingProvider
+            eglot-ignored-server-capabilities)
+      (setq eglot-ignored-server-capabilities
+            (delq :documentOnTypeFormattingProvider
+                  eglot-ignored-server-capabilities))
+    (add-to-list 'eglot-ignored-server-capabilities
+                 :documentOnTypeFormattingProvider))
+  (message "Eglot on-type formatting %s"
+           (if (memq :documentOnTypeFormattingProvider
+                     eglot-ignored-server-capabilities)
+               "disabled" "enabled")))
+
 (use-package eglot
   ;; Use built-in Eglot.  straight would otherwise install the ELPA copy,
   ;; whose `refactor' dependency was retired and now points at the deleted
   ;; https://github.com/emacsattic/refactor, hanging startup.
   :straight (:type built-in)
   :hook (prog-mode . my/eglot-ensure)
+        (eglot-managed-mode . my/eglot-disable-inlay-hints)
   :init
   (setq read-process-output-max (* 1024 1024))
   :config
   ;; Keep the completion backends configured in init-company.el.
   (add-to-list 'eglot-stay-out-of 'company)
-
+  ;; No automatic formatting on RET by default; toggle it with
+  ;; `my/eglot/toggle-auto-format'.
+  (add-to-list 'eglot-ignored-server-capabilities
+               :documentOnTypeFormattingProvider)
   (let ((cargo-bin (expand-file-name ".cargo/bin"
                                      (or (getenv "USERPROFILE")
                                          (getenv "HOME")

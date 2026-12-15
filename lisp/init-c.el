@@ -60,4 +60,15 @@
     :diminish
     :init (modern-c++-font-lock-global-mode t)))
 
+;; Create a project-local style on demand instead of configuring clangd
+;; (LSP has no way to pass a clang-format style to the server).
+(defun my/cc/create-clang-format-file (directory)
+  "Copy the clang-format template into DIRECTORY as .clang-format.
+Prompt for DIRECTORY interactively; overwrite an existing file."
+  (interactive (list (read-directory-name "Create .clang-format in: ")))
+  (let ((target (expand-file-name ".clang-format" directory)))
+    (copy-file (expand-file-name "clang-format.template" user-emacs-directory)
+               target t)
+    (message "Copied template to %s" target)))
+
 (provide 'init-c)
