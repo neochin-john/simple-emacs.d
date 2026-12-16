@@ -1,0 +1,10 @@
+cmdproxy
+gswin64c
+gswin32c
+gs
+pdftoppm
+pdftocairo
+pdfinfo
+pdftotext
+mutool
+mudraw

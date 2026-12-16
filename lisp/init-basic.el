@@ -56,14 +56,27 @@
   :config (setq nyan-bar-length 16)  ; Bar width in characters.
   :hook (after-init . nyan-mode))
 
-;; On Windows, `shell-command' runs commands through cmdproxy.exe -> cmd.exe,
-;; whose default codepage is GBK on Chinese Windows.  Encode outgoing commands
-;; as GBK so cmd.exe reads Chinese arguments correctly, while decoding output
-;; as UTF-8 for modern tools (git, rg, etc.).  Elsewhere, use UTF-8 for the
-;; X selection/clipboard.
+;; On Windows, programs listed one per line in `gbk-programs.txt' (in the root
+;; of this configuration) expect command-line arguments in the ANSI codepage,
+;; which is GBK on Chinese Windows.  This includes cmdproxy.exe -> cmd.exe used
+;; by `shell-command', and the native MinGW Ghostscript/Poppler/MuPDF programs
+;; used by `doc-view' to render PDFs.  Encode arguments/input as GBK so Chinese
+;; file paths are not turned into mojibake, while decoding output as UTF-8.
+;; Elsewhere, use UTF-8 for the X selection/clipboard.
 (if sys/win32p
-    (add-to-list 'process-coding-system-alist
-                 '("cmdproxy" utf-8 . gbk))
+    (let ((programs-file (expand-file-name "gbk-programs.txt"
+                                            user-emacs-directory)))
+      (when (file-readable-p programs-file)
+        (let (names)
+          (with-temp-buffer
+            (insert-file-contents programs-file)
+            (dolist (line (split-string (buffer-string) "\r?\n" t))
+              (let ((name (string-trim line)))
+                (unless (string-empty-p name)
+                  (push name names)))))
+          (when names
+            (add-to-list 'process-coding-system-alist
+                         (cons (regexp-opt names) '(utf-8 . gbk)))))))
   (set-selection-coding-system 'utf-8))
 
 ;; A GUI Emacs (launched from Dock/desktop) or a daemon started by systemd or
