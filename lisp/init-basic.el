@@ -90,6 +90,15 @@
     :custom (exec-path-from-shell-arguments '("-l" "-i"))
     :init (exec-path-from-shell-initialize)))
 
+;; Multi-font fallback: the default face uses IosevkaTerm NFM; characters
+;; missing from it are looked up in the fontset chain below.  Emoji (e.g.
+;; U+1F30E 🌎) use Segoe UI Emoji, other symbols use Segoe UI Symbol, and
+;; any remaining missing glyphs fall back to Segoe UI Symbol as a last resort.
+(when sys/win32p
+  (set-fontset-font t 'emoji "Segoe UI Emoji")
+  (set-fontset-font t 'symbol "Segoe UI Symbol")
+  (set-fontset-font t nil "Segoe UI Symbol" nil 'append))
+
 ;; Advertise SVG support even if this build omitted it from `image-types'.
 (setq image-types (cons 'svg image-types))
 (provide 'init-basic)
