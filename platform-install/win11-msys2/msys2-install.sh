@@ -63,9 +63,11 @@ packages=(
     # Document rendering and Org Babel diagrams.
     mingw-w64-ucrt-x86_64-graphviz
     mingw-w64-ucrt-x86_64-texlive-bin
+    mingw-w64-ucrt-x86_64-texlive-fonts-recommended
     mingw-w64-ucrt-x86_64-texlive-latex-extra
     mingw-w64-ucrt-x86_64-texlive-latex-recommended
     mingw-w64-ucrt-x86_64-texlive-pictures
+    mingw-w64-ucrt-x86_64-texlive-plain-generic
 )
 
 echo "==> Installing ${#packages[@]} MSYS2 packages"

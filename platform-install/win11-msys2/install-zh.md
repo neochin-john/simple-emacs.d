@@ -65,7 +65,7 @@ bash msys2-install.sh
 | 编译工具链 | `mingw-w64-ucrt-x86_64-clang`, `clang-tools-extra`, `compiler-rt`, `libc++`, `llvm`, `lldb`, `gdb` |
 | 语言运行时 | `mingw-w64-ucrt-x86_64-go`, `nodejs`, `python`, `python-pip`, `python-pipx`, `python-markdown`, `rustup`, `rust-analyzer` |
 | 命令行工具 | `mingw-w64-ucrt-x86_64-fzf`, `lf`, `zoxide`, `ripgrep-all` |
-| 文档与图表 | `mingw-w64-ucrt-x86_64-graphviz`, `texlive-bin`, `texlive-latex-extra`, `texlive-latex-recommended`, `texlive-pictures` |
+| 文档与图表 | `mingw-w64-ucrt-x86_64-graphviz`, `texlive-bin`, `texlive-fonts-recommended`, `texlive-latex-extra`, `texlive-latex-recommended`, `texlive-pictures`, `texlive-plain-generic` |
 
 字体包安装后若 Emacs 里还没出现 IosevkaTerm NFM，注销或重启 Windows 一次。
 

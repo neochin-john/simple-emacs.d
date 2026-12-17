@@ -75,7 +75,7 @@ prefix; the script uses full package names):
 | Build toolchain | `mingw-w64-ucrt-x86_64-clang`, `clang-tools-extra`, `compiler-rt`, `libc++`, `llvm`, `lldb`, `gdb` |
 | Language runtimes | `mingw-w64-ucrt-x86_64-go`, `nodejs`, `python`, `python-pip`, `python-pipx`, `python-markdown`, `rustup`, `rust-analyzer` |
 | Command-line tools | `mingw-w64-ucrt-x86_64-fzf`, `lf`, `zoxide`, `ripgrep-all` |
-| Docs and diagrams | `mingw-w64-ucrt-x86_64-graphviz`, `texlive-bin`, `texlive-latex-extra`, `texlive-latex-recommended`, `texlive-pictures` |
+| Docs and diagrams | `mingw-w64-ucrt-x86_64-graphviz`, `texlive-bin`, `texlive-fonts-recommended`, `texlive-latex-extra`, `texlive-latex-recommended`, `texlive-pictures`, `texlive-plain-generic` |
 
 After installing the font packages, if IosevkaTerm NFM does not show up in
 Emacs, sign out or restart Windows once.
