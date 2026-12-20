@@ -48,7 +48,17 @@
    'org-babel-load-languages
    '((emacs-lisp . t) (python . t) (shell . t)
      (C . t) (java . t) (js . t) (org . t)
-     (dot . t) (plantuml . t) (mermaid . t))))
+     (dot . t) (plantuml . t) (mermaid . t)))
+  ;; Export citations with Org's built-in `oc-csl' processor (backed by
+  ;; `citeproc').  Style/locale files are looked up in `.emacs.d/org/csl';
+  ;; a file can pick one with e.g. `#+cite_export: csl ieee.csl'.
+  (require 'oc-csl)
+  (setq org-cite-csl-styles-dir (expand-file-name "org/csl" user-emacs-directory)
+        org-cite-csl-locales-dir (expand-file-name "org/csl" user-emacs-directory)
+        org-cite-export-processors '((html csl)
+                                     (t basic))))
+
+(use-package citeproc)
 
 (use-package ob-mermaid)
 
@@ -61,5 +71,16 @@
               org-agenda-tags-column 0
               org-pretty-entities t
               org-ellipsis "…"))
+
+;; Put the auto-generated HTML TOC in a fixed sidebar and highlight the
+;; section currently in view while scrolling.  The CSS/JS snippet lives in
+;; `toc-html.template' at the root of the Emacs directory.
+(with-eval-after-load 'ox-html
+  (let ((toc-template (expand-file-name "toc-html.template" user-emacs-directory)))
+    (when (file-readable-p toc-template)
+      (setq org-html-head-extra
+            (with-temp-buffer
+              (insert-file-contents toc-template)
+              (buffer-string))))))
 
 (provide 'init-org)
