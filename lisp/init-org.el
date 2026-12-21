@@ -5,6 +5,9 @@
   ;; copy instead of cloning Org 10 from the development `main' branch.
   :straight (:type built-in)
   :init
+  ;; Expose the Markdown backend in the export dispatcher; org-export-backends
+  ;; must be set before org.el is loaded.
+  (setq org-export-backends '(ascii html icalendar latex odt md))
   ;; Keep all Org files in one directory and build the agenda from it.
   (setq org-directory (expand-file-name "~/org"))
   (unless (file-directory-p org-directory)
@@ -82,5 +85,39 @@
             (with-temp-buffer
               (insert-file-contents toc-template)
               (buffer-string))))))
+
+;; Configure the publish project on demand: pick the name, both directories
+;; and the export format when the command runs instead of hard-coding them.
+;; No sitemap is generated: write index.org and prev/next, Up/Home links by
+;; hand in each Org file.
+(defun my/org/set-publish-project ()
+  "Choose a project name, both directories and export format for publishing."
+  (interactive)
+  ;; Publishing libraries are loaded lazily; load them before using them.
+  (require 'ox-publish)
+  (let* ((backend (completing-read "Publishing format: "
+                                   '("html" "markdown") nil t))
+         (name (read-string
+                "Project name: "
+                (format "notes-%s" (if (string= backend "markdown")
+                                       "md" "html"))))
+         (base (expand-file-name
+                (read-directory-name "Base directory: " default-directory)))
+         (pub (expand-file-name
+               (read-directory-name "Publishing directory: ")))
+         (html-p (string= backend "html"))
+         (pub-func (if html-p
+                       'org-html-publish-to-html
+                     'org-md-publish-to-md)))
+    (unless html-p
+      (require 'ox-md))
+    (setq org-publish-project-alist
+          `((,name :base-directory ,base
+             :base-extension "org"
+             :recursive t
+             :publishing-directory ,pub
+             :publishing-function ,pub-func)))
+    (message "Publish project \"%s\": %s -> %s (%s)"
+             name base pub backend)))
 
 (provide 'init-org)
