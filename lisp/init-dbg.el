@@ -2,7 +2,7 @@
 
 ;; Bright fringe arrow for the current dape stack frame; gruber-darker's
 ;; default fringe face is too dim.
-(defface my/dape-arrow-face
+(defface my/dbg/dape-arrow-face
   '((t :foreground "#ffdd33" :background "#3a3218"))
   "Face for dape's current-line fringe arrow.")
 
@@ -13,10 +13,10 @@
   :commands (dape)
   :bind ("<f5>" . dape)
   :init
-  (defun my/dape-cwd ()
+  (defun my/dbg/dape-cwd ()
     "Return the Projectile project root, or the current directory."
     (or (projectile-project-root) default-directory))
-  (setq dape-cwd-function #'my/dape-cwd
+  (setq dape-cwd-function #'my/dbg/dape-cwd
         ;; Use the gdb-mi-like layout for the info/repl buffers.
         dape-buffer-window-arrangement 'gud)
   :config
@@ -34,8 +34,8 @@
                       :background "#303024"
                       :extend t)
   (when (and (window-system) (fboundp 'set-fringe-bitmap-face))
-    (set-fringe-bitmap-face 'right-triangle 'my/dape-arrow-face)
-    (set-fringe-bitmap-face 'hollow-right-triangle 'my/dape-arrow-face)))
+    (set-fringe-bitmap-face 'right-triangle 'my/dbg/dape-arrow-face)
+    (set-fringe-bitmap-face 'hollow-right-triangle 'my/dbg/dape-arrow-face)))
 
 ;; Keep the gdb-like dape prefix usable with single-key repeats.
 (use-package repeat

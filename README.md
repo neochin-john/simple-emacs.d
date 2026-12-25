@@ -154,7 +154,7 @@ Load order is defined in `init.el`:
 | code actions at point         | eglot-code-actions       |             |
 | recent files                  | counsel-recentf          |             |
 | switch pyvenv (python)        | pyvenv-workon            |             |
-| toggle debugger               | my/dap-toggle            | F5          |
+| start debugger (dape)         | dape                     | F5          |
 | git status                    | magit-status             |             |
 
 ## For writing Org documents

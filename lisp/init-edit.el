@@ -115,24 +115,24 @@
 ;; multiple-cursors only replays self-insert-command on fake cursors. Unconditionally
 ;; rebind electric keys in the buffer local map (same approach as local-set-key for
 ;; < and >); save the previous binding for restore instead of hard-coding c-mode.
-(defvar my/mc-keys-for-self-insert
+(defvar my/mc/keys-for-self-insert
   '("(" ")" "{" "}" "[" "]" "<" ">" "'" "\"" ";" "," ":")
   "Keys to rebind to self-insert-command while multiple-cursors-mode is active.")
 
-(defvar-local my/mc-saved-local-keys nil
+(defvar-local my/mc/saved-local-keys nil
   "Alist of (KEY-STRING . COMMAND) saved before mc local key overrides.")
 
-(defun my/mc-override-electric-keys ()
-  (setq my/mc-saved-local-keys nil)
-  (dolist (key my/mc-keys-for-self-insert)
+(defun my/mc/override-electric-keys ()
+  (setq my/mc/saved-local-keys nil)
+  (dolist (key my/mc/keys-for-self-insert)
     (let ((kbd (kbd key)))
-      (push (cons key (key-binding kbd)) my/mc-saved-local-keys)
+      (push (cons key (key-binding kbd)) my/mc/saved-local-keys)
       (local-set-key kbd #'self-insert-command))))
 
-(defun my/mc-restore-electric-keys ()
-  (dolist (pair my/mc-saved-local-keys)
+(defun my/mc/restore-electric-keys ()
+  (dolist (pair my/mc/saved-local-keys)
     (local-set-key (kbd (car pair)) (cdr pair)))
-  (setq my/mc-saved-local-keys nil))
+  (setq my/mc/saved-local-keys nil))
 
 (use-package multiple-cursors
   ;; Add a cursor to every selected line.
@@ -150,8 +150,8 @@
   :init
   ;; Register hooks at startup (always-defer delays :config until first use).
   ;; Electric keys must self-insert on fake cursors; restore bindings on exit.
-  (add-hook 'multiple-cursors-mode-enabled-hook #'my/mc-override-electric-keys)
-  (add-hook 'multiple-cursors-mode-disabled-hook #'my/mc-restore-electric-keys))
+  (add-hook 'multiple-cursors-mode-enabled-hook #'my/mc/override-electric-keys)
+  (add-hook 'multiple-cursors-mode-disabled-hook #'my/mc/restore-electric-keys))
 
 (defun insert-windows-clipboard ()
   "Insert the current content of the Windows clipboard at point using PowerShell and iconv.
@@ -170,7 +170,7 @@ Also remove Windows-style line endings (^M)."
            (buffer-string))))
     (insert clipboard-text)))
 
-(defun my/fn/copy-range-line-number (arg)
+(defun my/edit/copy-range-line-number (arg)
   "Copy the current region's line range as \"#START-END\" to clipboard.
 With prefix ARG (\\[universal-argument]), prompt for a base directory and
 prepend the relative file path: \"@REL/PATH#START-END\"."

@@ -1,13 +1,13 @@
 ;;; init-eglot.el --- Language server setup with Eglot
 
-(defun my/eglot-ensure ()
+(defun my/eglot/eglot-ensure ()
   "Start Eglot in programming buffers except Lisp dialects."
   (unless (derived-mode-p 'emacs-lisp-mode 'lisp-mode)
     ;; use-package defers Eglot, so load it before calling in.
     (require 'eglot)
     (eglot-ensure)))
 
-(defun my/eglot-disable-inlay-hints ()
+(defun my/eglot/disable-inlay-hints ()
   "Turn off inlay hints by default in Eglot-managed buffers.
 Still allows `M-x eglot-inlay-hints-mode' to enable them per buffer."
   (eglot-inlay-hints-mode -1))
@@ -34,8 +34,8 @@ Still allows `M-x eglot-inlay-hints-mode' to enable them per buffer."
   ;; whose `refactor' dependency was retired and now points at the deleted
   ;; https://github.com/emacsattic/refactor, hanging startup.
   :straight (:type built-in)
-  :hook (prog-mode . my/eglot-ensure)
-        (eglot-managed-mode . my/eglot-disable-inlay-hints)
+  :hook (prog-mode . my/eglot/eglot-ensure)
+        (eglot-managed-mode . my/eglot/disable-inlay-hints)
   :init
   (setq read-process-output-max (* 1024 1024))
   :config

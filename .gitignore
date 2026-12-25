@@ -66,6 +66,7 @@ recentf.eld
 CODEBUDDY.local.md
 CODEBUDDY.md
 .codebuddy/
+.workbuddy/
 
 # -- LLM provider keys and models --
 # !! DO NOT PUSH YOUR API KEYS ONLINE !!

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: org-header
+# key: orgheader
+# --
+#+title: ${1:标题（Title）}
+#+language: zh-CN
+#+date: `(format-time-string "%Y-%m-%d")`
+#+bibliography: references.bib
+#+cite_export: csl ${2:china-national-standard-gb-t-7714-2015-numeric.csl}

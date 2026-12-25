@@ -4,26 +4,26 @@
 
 ;; Disable GC during startup and restore it afterwards, so loading the
 ;; config is not interrupted by repeated garbage collections.
-(defvar my/gc-cons-threshold-backup gc-cons-threshold)
-(defvar my/gc-cons-percentage-backup gc-cons-percentage)
+(defvar my/setting/gc-cons-threshold-backup gc-cons-threshold)
+(defvar my/setting/gc-cons-percentage-backup gc-cons-percentage)
 (setq gc-cons-threshold most-positive-fixnum
       gc-cons-percentage 0.6)
 
-(defun my/restore-gc-settings ()
+(defun my/setting/restore-gc-settings ()
   "Restore the startup GC settings once Emacs is idle."
-  (setq gc-cons-threshold my/gc-cons-threshold-backup
-        gc-cons-percentage my/gc-cons-percentage-backup))
+  (setq gc-cons-threshold my/setting/gc-cons-threshold-backup
+        gc-cons-percentage my/setting/gc-cons-percentage-backup))
 
-(defun my/after-init-setup ()
+(defun my/setting/after-init-setup ()
   "Schedule startup cleanup after the first frame is ready."
   ;; Startup performance profiling: use together with the
   ;; (profiler-start 'cpu) line above
   ;; (profiler-stop)
   ;; (profiler-report)
   ;; Delay by 1 second so startup is not interrupted by garbage collection.
-  (run-with-idle-timer 1 nil #'my/restore-gc-settings))
+  (run-with-idle-timer 1 nil #'my/setting/restore-gc-settings))
 
-(add-hook 'after-init-hook #'my/after-init-setup)
+(add-hook 'after-init-hook #'my/setting/after-init-setup)
 
 (setq package-enable-at-startup nil)
 

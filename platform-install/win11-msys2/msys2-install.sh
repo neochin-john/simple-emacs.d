@@ -63,6 +63,7 @@ packages=(
     # Document rendering and Org Babel diagrams.
     mingw-w64-ucrt-x86_64-graphviz
     mingw-w64-ucrt-x86_64-texlive-bin
+    mingw-w64-ucrt-x86_64-texlive-core
     mingw-w64-ucrt-x86_64-texlive-fonts-recommended
     mingw-w64-ucrt-x86_64-texlive-latex-extra
     mingw-w64-ucrt-x86_64-texlive-latex-recommended

@@ -1,14 +1,14 @@
 ;;; init-ai.el --- AI tooling configuration -*- lexical-binding: t; -*-
 
 ;; Provider data is private and loaded only when gptel is first used.
-(defun my/llm-load-providers ()
+(defun my/llm/load-providers ()
   "Load the local llm-provider.el file if it exists."
   (let ((file (expand-file-name "llm-provider.el" user-emacs-directory)))
     (when (file-exists-p file)
       (load file nil t))))
 
 ;; Build every backend from the same data shape; factory defaults to OpenAI.
-(defun my/llm-build-backend (entry)
+(defun my/llm/build-backend (entry)
   "Build a gptel backend from provider ENTRY."
   (let* ((provider (car entry))
          (opts (cdr entry))
@@ -30,7 +30,7 @@
   :straight t
   :commands (gptel gptel-send)
   :config
-  (my/llm-load-providers)
+  (my/llm/load-providers)
 
   ;; Avoid curl escape on Windows: use `--data-binary @xx.json'.
   (when sys/win32p
@@ -38,7 +38,7 @@
 
   (when (bound-and-true-p my/llm/providers)
     (setq my/llm/backends
-          (mapcar #'my/llm-build-backend my/llm/providers))
+          (mapcar #'my/llm/build-backend my/llm/providers))
     (setq gptel-backends
           (mapcar #'cdr my/llm/backends))
 

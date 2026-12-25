@@ -16,11 +16,11 @@
   ;; bash is a POSIX shell so the { ...; } 2>file syntax works fine.
   (when sys/msys2p
     (advice-add 'projectile-files-via-ext-command-async
-                :around #'my/projectile-fix-shell)))
+                :around #'my/projectile/fix-shell)))
 
 ;; Temporarily shadow `make-process' so projectile's /bin/sh is replaced
 ;; with the real Windows shell for the duration of the call.
-(defun my/projectile-fix-shell (orig-fun &rest args)
+(defun my/projectile/fix-shell (orig-fun &rest args)
   "Replace hardcoded /bin/sh with `shell-file-name' on Windows."
   (let* ((sh shell-file-name)
          (orig-mp (symbol-function 'make-process)))

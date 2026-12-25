@@ -1,5 +1,9 @@
 ;;; init-tex.el --- LaTeX support
 
+;; Use the biblatex dialect so entry types such as @software are recognized
+;; by bibtex-mode (including `bibtex-url').
+(setq bibtex-dialect 'biblatex)
+
 ;; XeLaTeX with synctex is the default compile command.
 (use-package auctex
   :hook ((LaTex-mode . TeX-fold-mode)

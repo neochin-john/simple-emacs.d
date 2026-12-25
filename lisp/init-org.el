@@ -1,5 +1,25 @@
 ;;; init-org.el --- Org mode setup
 
+;; Insert a plain ISO date (YYYY-MM-DD), without a weekday or Org timestamp
+;; brackets.  With a prefix argument, choose the date in the calendar.
+(defun my/org/insert-iso-date (&optional arg)
+  "Insert a date as YYYY-MM-DD.
+With a prefix argument, prompt for the date via `org-read-date';
+otherwise insert today's date."
+  (interactive "P")
+  (insert (if arg
+              (org-read-date nil nil nil "Date: ")
+            (format-time-string "%Y-%m-%d"))))
+
+;; Insert the document header defined in snippets/org-mode/org-header.
+(defun my/org/insert-header ()
+  "Insert the Org document header template."
+  (interactive)
+  (require 'yasnippet)
+  (if-let* ((snippet (yas-lookup-snippet "org-header" 'org-mode)))
+      (yas-expand-snippet snippet)
+    (user-error "Org header snippet not found")))
+
 (use-package org
   ;; Emacs 31.1 ships Org 9.8.7.  Tell straight to use that stable built-in
   ;; copy instead of cloning Org 10 from the development `main' branch.
@@ -37,12 +57,17 @@
            "* %?\n%U\n")))
   :bind (("C-c a" . org-agenda)
          ("C-c c" . org-capture)
+         ("C-c d" . my/org/insert-iso-date)
          :map org-mode-map
+         ("C-c h" . my/org/insert-header)
          ("C-c A" . (lambda ()
                       (interactive)
                       (insert "#+ATTR_ORG: :width 800\n"))))
   :hook (org-babel-after-execute . org-redisplay-inline-images)
   :config
+  ;; Render LaTeX fragments as SVG for crisp previews on HiDPI screens.
+  (setq org-preview-latex-default-process 'dvisvgm)
+  (plist-put org-format-latex-options :scale 1.0)
   (require 'org-tempo)
   (add-to-list 'org-structure-template-alist '("el" . "src emacs-lisp"))
   (add-to-list 'org-structure-template-alist '("py" . "src python"))
@@ -73,7 +98,20 @@
               org-tags-column 0
               org-agenda-tags-column 0
               org-pretty-entities t
+              ;; Keep underscores in citation keys (e.g. [cite:@Foo_Bar])
+              ;; from being displayed as subscripts.
+              org-pretty-entities-include-sub-superscripts nil
               org-ellipsis "…"))
+
+;; Show LaTeX fragment source while editing and restore the preview on exit.
+(use-package org-fragtog
+  :ensure t
+  :hook (org-mode . org-fragtog-mode))
+
+;; Export tables as GFM pipe tables, keeping `$...$` math inside cells.
+(use-package ox-gfm
+  :ensure t
+  :demand t)
 
 ;; Put the auto-generated HTML TOC in a fixed sidebar and highlight the
 ;; section currently in view while scrolling.  The CSS/JS snippet lives in
@@ -108,9 +146,9 @@
          (html-p (string= backend "html"))
          (pub-func (if html-p
                        'org-html-publish-to-html
-                     'org-md-publish-to-md)))
+                     'org-gfm-publish-to-gfm)))
     (unless html-p
-      (require 'ox-md))
+      (require 'ox-gfm))
     (setq org-publish-project-alist
           `((,name :base-directory ,base
              :base-extension "org"
